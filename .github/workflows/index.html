@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تراز | حسابداری زندگی</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#18212f;--muted:#718096;--line:#e6ebf0;--blue:#3157d5;--teal:#16877b;--red:#d45b5b;--gold:#c18a2e;--shadow:0 8px 28px #18212f0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Vazirmatn","Tahoma",sans-serif}
+.app{display:flex;min-height:100vh}.side{width:245px;background:#17243a;color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:22px}.brand{font-size:25px;font-weight:800;padding:4px 12px}.brand small{display:block;color:#aebbd0;font-size:11px;font-weight:400;margin-top:5px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#cbd5e1;border:0;text-align:right;padding:13px 14px;border-radius:11px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#2a3b59;color:white}.sidefoot{margin-top:auto;color:#9eacc1;font-size:11px;line-height:2;padding:10px}
+main{flex:1;padding:30px;max-width:1450px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}.top h1{margin:0;font-size:25px}.sub{color:var(--muted);font-size:13px;margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:650}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px}.danger{background:#fff0f0;color:var(--red);border:1px solid #f4d6d6;border-radius:9px;padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:25px;font-weight:800;margin-top:12px;letter-spacing:-.5px}.metric-note{font-size:11px;color:var(--muted);margin-top:7px}.green{color:var(--teal)}.red{color:var(--red)}
+.section{margin-top:20px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section-head h2{font-size:16px;margin:0}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.barlist{display:grid;gap:14px}.barrow{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:10px;font-size:12px}.track{height:9px;background:#edf1f5;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:20px}.empty{color:var(--muted);text-align:center;padding:28px 10px;font-size:13px}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{background:#f8fafc;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
+.view{display:none}.view.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:7px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #dfe5ec;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);font:inherit;font-size:13px;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:15px}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;background:#edf2ff;color:#3157d5}.pill.in{background:#e7f6f1;color:#16877b}.pill.out{background:#fff0f0;color:#c34c4c}.goal{display:grid;gap:10px}.goal-top{display:flex;justify-content:space-between;gap:12px}.goal-name{font-weight:700}.goal-meta{font-size:11px;color:var(--muted);margin-top:5px}.goal-progress{height:10px;background:#edf1f5;border-radius:20px;overflow:hidden}.goal-progress span{display:block;height:100%;background:var(--teal);border-radius:20px}.goal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.monthbar{display:flex;gap:10px;align-items:center}.monthbar input{max-width:180px}.notice{background:#fff8e8;border:1px solid #f2e4c5;color:#805d1e;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.9;margin-top:16px}
+@media(max-width:900px){.side{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.side{width:100%;padding:12px}.brand{font-size:20px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.sidefoot{display:none}main{padding:18px 13px}.top{align-items:flex-start;flex-direction:column}.grid{gap:9px}.card{padding:14px}.metric{font-size:20px}.goal-grid,.formgrid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand">تراز <small>حسابداری زندگی و رشد ثروت</small></div>
+<nav class="nav">
+<button class="active" data-view="dashboard">◫　داشبورد</button>
+<button data-view="transactions">↕　تراکنش‌ها</button>
+<button data-view="goals">◎　هدف‌های مالی</button>
+<button data-view="budget">▤　بودجه‌بندی</button>
+<button data-view="assets">◆　دارایی و بدهی</button>
+<button data-view="settings">⚙　پشتیبان‌گیری</button>
+</nav><div class="sidefoot">نسخه آفلاین · اطلاعات روی همین دستگاه ذخیره می‌شود.</div></aside>
+<main>
+<header class="top"><div><h1 id="pageTitle">داشبورد مالی</h1><div class="sub" id="pageSub">نمای کلی وضعیت مالی و مسیر رسیدن به هدف‌ها</div></div>
+<div class="actions"><button class="secondary" onclick="exportData()">خروجی پشتیبان</button><button class="primary" onclick="openView('transactions')">＋ ثبت تراکنش</button></div></header>
+
+<section id="dashboard" class="view active">
+<div class="monthbar" style="margin-bottom:15px"><span class="metric-label">ماه مورد بررسی</span><input type="month" id="dashMonth"></div>
+<div class="grid">
+<div class="card"><div class="metric-label">درآمد این ماه</div><div class="metric green" id="mIncome">۰</div><div class="metric-note">مجموع ورودی‌های ثبت‌شده</div></div>
+<div class="card"><div class="metric-label">هزینه این ماه</div><div class="metric red" id="mExpense">۰</div><div class="metric-note">مجموع مخارج ثبت‌شده</div></div>
+<div class="card"><div class="metric-label">پس‌انداز این ماه</div><div class="metric" id="mSaving">۰</div><div class="metric-note">انتقال به پس‌انداز + مازاد ماه</div></div>
+<div class="card"><div class="metric-label">خالص دارایی</div><div class="metric" id="netWorth">۰</div><div class="metric-note">دارایی‌ها منهای بدهی‌ها</div></div>
+</div>
+<div class="two section">
+<div class="card"><div class="section-head"><h2>ترکیب جریان پول در ماه</h2><span class="pill">ماهانه</span></div><div id="cashBars" class="barlist"></div></div>
+<div class="card"><div class="section-head"><h2>پیشرفت هدف‌ها</h2><button class="secondary" onclick="openView('goals')">مشاهده همه</button></div><div id="dashGoals"></div></div>
+</div>
+<div class="section"><div class="section-head"><h2>آخرین تراکنش‌ها</h2><button class="secondary" onclick="openView('transactions')">همه تراکنش‌ها</button></div><div id="recentTx"></div></div>
+<div class="notice">پیشنهاد برای درآمد متغیر: در شروع هر ماه درآمد واقعی را ثبت کن. اول هزینه‌های ضروری و ذخیره اضطراری را پوشش بده و سپس مبلغ قابل‌پس‌انداز را به هدف‌ها اختصاص بده.</div>
+</section>
+
+<section id="transactions" class="view">
+<div class="two">
+<div class="card"><div class="section-head"><h2>ثبت تراکنش جدید</h2></div>
+<form id="txForm"><div class="formgrid">
+<div class="field"><label>نوع تراکنش</label><select id="txType"><option value="income">درآمد</option><option value="expense">هزینه</option><option value="saving">انتقال به پس‌انداز</option></select></div>
+<div class="field"><label>تاریخ</label><input id="txDate" type="date" required></div>
+<div class="field"><label>دسته‌بندی</label><select id="txCategory"><option>حقوق و دستمزد</option><option>فروش و پروژه</option><option>سود سرمایه‌گذاری</option><option>خوراک</option><option>مسکن</option><option>حمل‌ونقل</option><option>درمان</option><option>آموزش</option><option>تفریح</option><option>قبوض</option><option>خرید</option><option>بدهی</option><option>پس‌انداز</option><option>سایر</option></select></div>
+<div class="field"><label>مبلغ (تومان)</label><input id="txAmount" type="number" min="1" step="1" placeholder="مثلاً 1500000" required></div>
+<div class="field full"><label>شرح / یادداشت</label><input id="txNote" placeholder="مثلاً دریافت دستمزد پروژه"></div>
+</div><div class="form-actions"><button class="primary">ذخیره تراکنش</button><button type="reset" class="secondary">پاک کردن فرم</button></div></form></div>
+<div class="card"><div class="section-head"><h2>راهنمای ثبت</h2></div><p class="sub" style="line-height:2.2">• هر دریافتی را با نوع «درآمد» ثبت کن، حتی اگر مبلغ آن هر ماه متفاوت است.<br>• هزینه‌ها را در روز وقوع وارد کن تا گزارش دقیق بماند.<br>• وقتی پولی را به حساب پس‌انداز منتقل می‌کنی، «انتقال به پس‌انداز» را انتخاب کن؛ این مورد هزینه مصرفی نیست.<br>• مبالغ را به تومان وارد کن.</p></div></div>
+<div class="section"><div class="section-head"><h2>دفتر تراکنش‌ها</h2><select id="txFilter" style="max-width:180px"><option value="all">همه موارد</option><option value="income">فقط درآمد</option><option value="expense">فقط هزینه</option><option value="saving">فقط پس‌انداز</option></select></div><div id="txTable"></div></div>
+</section>
+
+<section id="goals" class="view">
+<div class="two">
+<div class="card"><div class="section-head"><h2>تعریف هدف جدید</h2></div><form id="goalForm"><div class="formgrid">
+<div class="field"><label>عنوان هدف</label><input id="goalName" placeholder="مثلاً صندوق امنیت مالی" required></div>
+<div class="field"><label>مبلغ هدف (تومان)</label><input id="goalTarget" type="number" min="1" required></div>
+<div class="field"><label>موجودی فعلی (تومان)</label><input id="goalCurrent" type="number" min="0" value="0"></div>
+<div class="field"><label>مبلغ واریز ماهانه (تومان)</label><input id="goalMonthly" type="number" min="0" value="0"></div>
+<div class="field"><label>مهلت (اختیاری)</label><input id="goalDeadline" type="date"></div>
+<div class="field"><label>اولویت</label><select id="goalPriority"><option>بالا</option><option>متوسط</option><option>پایین</option></select></div>
+</div><div class="form-actions"><button class="primary">افزودن هدف</button></div></form></div>
+<div class="card"><h2 style="font-size:16px">روش هدف‌گذاری</h2><p class="sub" style="line-height:2.2">هدف را مشخص و قابل‌اندازه‌گیری تعریف کن. برای درآمد متغیر، مبلغ واریز ماهانه را به‌عنوان میانگین یا حداقل قابل‌تعهد وارد کن؛ در ماه‌های پُردرآمد می‌توانی بیشتر واریز کنی. درصد پیشرفت بر اساس موجودی فعلی محاسبه می‌شود.</p></div></div>
+<div class="section"><div class="section-head"><h2>هدف‌های من</h2></div><div id="goalList" class="goal-grid"></div></div>
+</section>
+
+<section id="budget" class="view">
+<div class="two">
+<div class="card"><div class="section-head"><h2>تنظیم بودجه ماه</h2></div><form id="budgetForm"><div class="formgrid">
+<div class="field full"><label>ماه</label><input id="budgetMonth" type="month" required></div>
+<div class="field"><label>درآمد واقعی ماه (تومان)</label><input id="budgetIncome" type="number" min="0" required></div>
+<div class="field"><label>درصد هزینه ضروری</label><input id="budgetNeed" type="number" min="0" max="100" value="50"></div>
+<div class="field"><label>درصد هزینه اختیاری</label><input id="budgetWant" type="number" min="0" max="100" value="20"></div>
+<div class="field"><label>درصد پس‌انداز و سرمایه‌گذاری</label><input id="budgetSave" type="number" min="0" max="100" value="30"></div>
+</div><div class="form-actions"><button class="primary">ذخیره بودجه</button></div></form></div>
+<div class="card"><div class="section-head"><h2>تقسیم پیشنهادی درآمد</h2></div><div id="budgetResult" class="barlist"></div><div class="notice">درصدهای ۵۰/۲۰/۳۰ فقط نقطه شروع هستند؛ اگر هزینه ضروری واقعی بیشتر است، درصدها را مطابق شرایطت تنظیم کن. جمع درصدها باید ۱۰۰ باشد.</div></div></div>
+<div class="section"><div class="section-head"><h2>بودجه‌های ثبت‌شده</h2></div><div id="budgetList"></div></div>
+</section>
+
+<section id="assets" class="view">
+<div class="two">
+<div class="card"><div class="section-head"><h2>ثبت دارایی یا بدهی</h2></div><form id="assetForm"><div class="formgrid">
+<div class="field"><label>نوع</label><select id="assetType"><option value="asset">دارایی</option><option value="debt">بدهی</option></select></div>
+<div class="field"><label>عنوان</label><input id="assetName" placeholder="مثلاً موجودی حساب بانکی" required></div>
+<div class="field"><label>ارزش (تومان)</label><input id="assetAmount" type="number" min="0" required></div>
+<div class="field"><label>توضیح</label><input id="assetNote" placeholder="اختیاری"></div>
+</div><div class="form-actions"><button class="primary">ثبت مورد</button></div></form></div>
+<div class="card"><div class="metric-label">خالص دارایی فعلی</div><div class="metric" id="assetNet">۰ تومان</div><p class="sub">جمع دارایی‌ها منهای جمع بدهی‌های ثبت‌شده</p></div></div>
+<div class="section"><div class="section-head"><h2>فهرست دارایی و بدهی</h2></div><div id="assetTable"></div></div>
+</section>
+
+<section id="settings" class="view">
+<div class="two"><div class="card"><h2 style="font-size:16px">پشتیبان‌گیری از اطلاعات</h2><p class="sub" style="line-height:2">یک نسخه از همه تراکنش‌ها، هدف‌ها، بودجه‌ها و دارایی‌ها در قالب فایل JSON ذخیره کن. این فایل را در جای امن نگه دار.</p><button class="primary" onclick="exportData()">دریافت فایل پشتیبان</button></div>
+<div class="card"><h2 style="font-size:16px">بازیابی اطلاعات</h2><p class="sub" style="line-height:2">فایل پشتیبان قبلی را انتخاب کن. اطلاعات فعلی با نسخه پشتیبان جایگزین می‌شود.</p><input type="file" id="importFile" accept=".json,application/json"></div></div>
+<div class="notice">حریم خصوصی: اطلاعات این نسخه در فضای ذخیره‌سازی مرورگر همین مک می‌ماند و به سرور ارسال نمی‌شود. پاک کردن داده‌های سایت یا مرورگر ممکن است اطلاعات را حذف کند؛ مرتب پشتیبان بگیر.</div>
+</section>
+</main></div>
+<script>
+const KEY='taraz_finance_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{tx:[],goals:[],budgets:[],assets:[]}}catch(e){return{tx:[],goals:[],budgets:[],assets:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function num(n){return Number(n||0)}
+function money(n){return Math.round(num(n)).toLocaleString('fa-IR')+' تومان'}
+function isoToday(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function monthNow(){return isoToday().slice(0,7)}
+function sum(arr,fn){return arr.reduce((s,x)=>s+fn(x),0)}
+const titles={dashboard:['داشبورد مالی','نمای کلی وضعیت مالی و مسیر رسیدن به هدف‌ها'],transactions:['تراکنش‌ها','ثبت و بررسی درآمد، هزینه و پس‌انداز'],goals:['هدف‌های مالی','برای آینده مالی‌ات مقصدهای روشن تعریف کن'],budget:['بودجه‌بندی','تقسیم درآمد متغیر و برنامه‌ریزی ماهانه'],assets:['دارایی و بدهی','نمایش تصویر کلی ثروت خالص'],settings:['پشتیبان‌گیری','اطلاعات مالی‌ات را امن نگه دار']};
+function openView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));pageTitle.textContent=titles[id][0];pageSub.textContent=titles[id][1];renderAll();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
+function table(headers,rows){if(!rows.length)return '<div class="empty">هنوز اطلاعاتی ثبت نشده است.</div>';return `<div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function txTypeName(t){return t==='income'?'درآمد':t==='expense'?'هزینه':'پس‌انداز'}
+function txPill(t){return `<span class="pill ${t==='income'?'in':t==='expense'?'out':''}">${txTypeName(t)}</span>`}
+function deleteItem(kind,id){if(!confirm('این مورد حذف شود؟'))return;db[kind]=db[kind].filter(x=>x.id!==id);save()}
+function renderDashboard(){
+let m=dashMonth.value||monthNow(),arr=db.tx.filter(x=>x.date&&x.date.slice(0,7)===m);
+let inc=sum(arr.filter(x=>x.type==='income'),x=>x.amount),exp=sum(arr.filter(x=>x.type==='expense'),x=>x.amount),sav=sum(arr.filter(x=>x.type==='saving'),x=>x.amount);
+mIncome.textContent=money(inc);mExpense.textContent=money(exp);mSaving.textContent=money(sav+Math.max(0,inc-exp-sav));
+let assets=sum(db.assets.filter(x=>x.type==='asset'),x=>x.amount),debts=sum(db.assets.filter(x=>x.type==='debt'),x=>x.amount);
+netWorth.textContent=money(assets-debts);
+let max=Math.max(inc,exp,sav,1);
+cashBars.innerHTML=[['درآمد',inc,'#16877b'],['هزینه',exp,'#d45b5b'],['انتقال به پس‌انداز',sav,'#3157d5']].map(([l,v,c])=>`<div class="barrow"><span>${l}</span><div class="track"><div class="fill" style="width:${Math.min(100,v/max*100)}%;background:${c}"></div></div><b>${money(v)}</b></div>`).join('');
+let gs=db.goals.slice(0,4);dashGoals.innerHTML=gs.length?gs.map(g=>{let p=Math.min(100,g.target?g.current/g.target*100:0);return `<div class="goal" style="margin:12px 0"><div class="goal-top"><b>${esc(g.name)}</b><span>${p.toFixed(0)}٪</span></div><div class="goal-progress"><span style="width:${p}%"></span></div><div class="goal-meta">${money(g.current)} از ${money(g.target)}</div></div>`}).join(''):'<div class="empty">هنوز هدفی تعریف نکرده‌ای.</div>';
+let recent=[...db.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+recentTx.innerHTML=table(['تاریخ','نوع','دسته‌بندی','شرح','مبلغ'],recent.map(x=>`<tr><td>${esc(x.date)}</td><td>${txPill(x.type)}</td><td>${esc(x.category)}</td><td>${esc(x.note||'—')}</td><td>${money(x.amount)}</td></tr>`));
+}
+function renderTx(){
+let f=txFilter.value,arr=[...db.tx].filter(x=>f==='all'||x.type===f).sort((a,b)=>b.date.localeCompare(a.date));
+txTable.innerHTML=table(['تاریخ','نوع','دسته‌بندی','شرح','مبلغ','عملیات'],arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${txPill(x.type)}</td><td>${esc(x.category)}</td><td>${esc(x.note||'—')}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="deleteItem('tx','${x.id}')">حذف</button></td></tr>`));
+}
+function renderGoals(){
+goalList.innerHTML=db.goals.length?db.goals.map(g=>{let p=Math.min(100,g.target?g.current/g.target*100:0);return `<div class="card goal"><div class="goal-top"><div><div class="goal-name">${esc(g.name)}</div><div class="goal-meta">اولویت ${esc(g.priority)} · مهلت ${g.deadline||'تعیین نشده'}</div></div><span class="pill">${p.toFixed(0)}٪</span></div><div class="goal-progress"><span style="width:${p}%"></span></div><div class="goal-top"><span class="metric-label">${money(g.current)} جمع‌شده</span><b style="font-size:12px">${money(g.target)}</b></div><div class="goal-meta">واریز ماهانه برنامه‌ریزی‌شده: ${money(g.monthly)}</div><div class="actions"><button class="secondary" onclick="addToGoal('${g.id}')">＋ ثبت واریز</button><button class="danger" onclick="deleteItem('goals','${g.id}')">حذف هدف</button></div></div>`}).join(''):'<div class="card empty">هنوز هدفی تعریف نکرده‌ای. اولین هدف مالی‌ات را اضافه کن.</div>';
+}
+function addToGoal(id){let g=db.goals.find(x=>x.id===id);if(!g)return;let v=prompt('مبلغ واریز به این هدف (تومان):');if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<=0){alert('مبلغ معتبر وارد کن.');return}g.current+=n;db.tx.push({id:uid(),type:'saving',date:isoToday(),category:'پس‌انداز',amount:n,note:'واریز به هدف: '+g.name});save()}
+function renderBudget(){
+let b=db.budgets.find(x=>x.month===(budgetMonth.value||monthNow()));
+if(b){budgetIncome.value=b.income;budgetNeed.value=b.need;budgetWant.value=b.want;budgetSave.value=b.save}
+let income=num(budgetIncome.value),parts=[['ضروری',num(budgetNeed.value)],['اختیاری',num(budgetWant.value)],['پس‌انداز و سرمایه‌گذاری',num(budgetSave.value)]];
+budgetResult.innerHTML=parts.map(([l,p])=>`<div class="barrow"><span>${l} · ${p}%</span><div class="track"><div class="fill" style="width:${Math.min(100,p)}%"></div></div><b>${money(income*p/100)}</b></div>`).join('');
+budgetList.innerHTML=table(['ماه','درآمد واقعی','ضروری','اختیاری','پس‌انداز','عملیات'],[...db.budgets].sort((a,b)=>b.month.localeCompare(a.month)).map(x=>`<tr><td>${x.month}</td><td>${money(x.income)}</td><td>${x.need}٪</td><td>${x.want}٪</td><td>${x.save}٪</td><td><button class="danger" onclick="deleteItem('budgets','${x.id}')">حذف</button></td></tr>`));
+}
+function renderAssets(){
+let a=sum(db.assets.filter(x=>x.type==='asset'),x=>x.amount),d=sum(db.assets.filter(x=>x.type==='debt'),x=>x.amount);assetNet.textContent=money(a-d);
+assetTable.innerHTML=table(['نوع','عنوان','توضیح','مبلغ','عملیات'],db.assets.map(x=>`<tr><td>${x.type==='asset'?'دارایی':'بدهی'}</td><td>${esc(x.name)}</td><td>${esc(x.note||'—')}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="deleteItem('assets','${x.id}')">حذف</button></td></tr>`));
+}
+function renderAll(){renderDashboard();renderTx();renderGoals();renderBudget();renderAssets()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+txForm.addEventListener('submit',e=>{e.preventDefault();db.tx.push({id:uid(),type:txType.value,date:txDate.value,category:txCategory.value,amount:num(txAmount.value),note:txNote.value.trim()});txForm.reset();txDate.value=isoToday();save()});
+goalForm.addEventListener('submit',e=>{e.preventDefault();db.goals.push({id:uid(),name:goalName.value.trim(),target:num(goalTarget.value),current:num(goalCurrent.value),monthly:num(goalMonthly.value),deadline:goalDeadline.value,priority:goalPriority.value});goalForm.reset();goalCurrent.value=0;goalMonthly.value=0;save()});
+budgetForm.addEventListener('submit',e=>{e.preventDefault();let vals=[num(budgetNeed.value),num(budgetWant.value),num(budgetSave.value)];if(vals.reduce((a,b)=>a+b,0)!==100){alert('جمع درصدهای بودجه باید دقیقاً ۱۰۰ باشد.');return}let b={id:uid(),month:budgetMonth.value,income:num(budgetIncome.value),need:vals[0],want:vals[1],save:vals[2]};let i=db.budgets.findIndex(x=>x.month===b.month);if(i>=0){b.id=db.budgets[i].id;db.budgets[i]=b}else db.budgets.push(b);save();alert('بودجه ذخیره شد.')});
+assetForm.addEventListener('submit',e=>{e.preventDefault();db.assets.push({id:uid(),type:assetType.value,name:assetName.value.trim(),amount:num(assetAmount.value),note:assetNote.value.trim()});assetForm.reset();save()});
+function exportData(){let data=JSON.stringify(db,null,2),filename='taraz-backup-'+isoToday()+'.json';if(window.TarazAndroid&&window.TarazAndroid.saveBackup){window.TarazAndroid.saveBackup(filename,data);return}let blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href)}
+importFile.addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.tx)||!Array.isArray(x.goals)||!Array.isArray(x.budgets)||!Array.isArray(x.assets))throw Error();if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;db=x;save();alert('بازیابی انجام شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''});
+dashMonth.value=monthNow();budgetMonth.value=monthNow();txDate.value=isoToday();
+dashMonth.addEventListener('change',renderDashboard);txFilter.addEventListener('change',renderTx);
+budgetMonth.addEventListener('change',()=>{let b=db.budgets.find(x=>x.month===budgetMonth.value);if(b){budgetIncome.value=b.income;budgetNeed.value=b.need;budgetWant.value=b.want;budgetSave.value=b.save}else{budgetIncome.value='';budgetNeed.value=50;budgetWant.value=20;budgetSave.value=30}renderBudget()});
+['budgetIncome','budgetNeed','budgetWant','budgetSave'].forEach(id=>document.getElementById(id).addEventListener('input',renderBudget));
+renderAll();
+</script></body></html>
